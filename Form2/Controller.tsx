@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { Text, View } from "react-native";
 import { StoreApi, UseBoundStore } from "zustand";
 
 interface ControllerProps<T,  S extends StoreApi<T>, B extends UseBoundStore<S>> {
@@ -9,8 +11,14 @@ interface ControllerProps<T,  S extends StoreApi<T>, B extends UseBoundStore<S>>
 }
 
 export const Controller = <T,  S extends StoreApi<T>, B extends UseBoundStore<S>>({ store, getValue, setValue, render }: ControllerProps<T, S, B>) => {
+const renderCount = useRef(0)
+  renderCount.current++
+
   const value = store(getValue)
   const onChange = store(setValue)
 
-  return render({ value, onChange})
+  return <View>
+    <Text>Controller renders: {renderCount.current}</Text>
+    {render({ value, onChange})}
+  </View>
 }
